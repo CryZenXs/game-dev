@@ -18,6 +18,7 @@ Cada item: a regra, o porquê, a origem. Adicione no fim da seção certa; edite
 - **Booleano em malhas montadas de várias peças sobrepostas:** o solver `EXACT` falha em silêncio (nada é cortado); use `FLOAT`. Confira o resultado olhando, não confie no modificador. Origem: jogo 1 (cabine da nave).
 - **Raio contra o terreno:** use `terreno.ray_cast(...)` no próprio objeto, não `scene.ray_cast`, que acerta qualquer coisa no caminho (a caixa de névoa jogou a nave a 56 m de altura). Origem: jogo 1.
 - **Cabines jogáveis:** o olho do piloto precisa ficar acima da linha do casco; a cúpula panorâmica com colunas, o painel baixo com telas e o holograma central (padrão do NMS) emolduram a paisagem. Confira sempre pela câmera do piloto. Origem: jogo 1.
+- **Telas e painéis inclinados:** com rotação X positiva a face de cima aponta para -Y (para o piloto que olha +Y); com negativa ela some de vista. Calcule a normal (`Euler(rot).to_matrix() @ Vector((0,0,1))`) e afaste a tela da superfície por ela. Em cubo achatado, a coordenada `Generated` tem Z fino: desenhe a interface com faixas em X/Y. Emissão base baixa (~0,1) e linhas ~3, senão a tela estoura em branco. Origem: jogo 1 (cabine).
 - **Nós `Random Value` têm sockets repetidos por tipo:** selecione por nome **e** tipo (`Min`/`VALUE`, `Min`/`VECTOR`), nunca por índice. Origem: jogo 1.
 
 ## Geração procedural
