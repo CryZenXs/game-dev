@@ -14,7 +14,7 @@ Leva um jogo do GDD até algo jogável, bonito e estável. É **um jeito de trab
 ## Princípios
 **Qualidade de "feito à mão".** Tudo deve parecer pensado por um artista ou designer, mesmo quando feito por IA. Estilizado, **mas não simples demais**: formas estilizadas com densidade de detalhe, atmosfera e acabamento. Leia `references/art-quality.md` antes de qualquer arte.
 
-**Referência real antes de produzir.** Para cada tipo de asset ou sistema, olhe a referência de verdade (capturas do jogo de inspiração, por bioma, por variedade) e escreva o que observou. Não produza de memória.
+**Referência quando houver dúvida.** Se você não tem uma ideia clara e boa de como algo deve ser (uma nave, um tipo de criatura, um sistema), pesquise referências reais antes de produzir (capturas do jogo de inspiração, artes do estilo) e escreva o que observou. Se já sabe bem como fazer, não precisa pesquisar a cada asset. Na dúvida, pesquise.
 
 **Veja o que fez.** Depois de cada passo visual, olhe o resultado (render ou viewport) e corrija antes de seguir. Entregue só o que você mesmo aprovaria.
 
