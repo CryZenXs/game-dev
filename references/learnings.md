@@ -15,6 +15,9 @@ Cada item: a regra, o porquê, a origem. Adicione no fim da seção certa; edite
 - **Gradiente de céu com coordenada `Generated` do mundo:** o Z é a direção do olhar (0 no horizonte); a câmera quase horizontal só vê Z baixo, então a rampa precisa mudar rápido (horizonte em ~0,02 e céu em ~0,2). Origem: jogo 1.
 - **Névoa:** volume no mundo inteiro (`World → Volume`) com densidade escurece tudo (céu infinito). Use uma caixa de volume sobre a área, com densidade caindo com a altura (coordenada `Object` Z → Map Range). Origem: jogo 1.
 - **Espalhar vegetação com Geometry Nodes:** vários modificadores em pilha fazem os de baixo distribuírem pontos em cima das instâncias anteriores (samambaias nascendo nas copas). Use **um único grupo de nós** que distribui sempre a partir do terreno original e junta tudo no fim. Inclua máscara de aglomerados (ruído), limite de inclinação e uma clareira em volta da câmera. Origem: jogo 1.
+- **Booleano em malhas montadas de várias peças sobrepostas:** o solver `EXACT` falha em silêncio (nada é cortado); use `FLOAT`. Confira o resultado olhando, não confie no modificador. Origem: jogo 1 (cabine da nave).
+- **Raio contra o terreno:** use `terreno.ray_cast(...)` no próprio objeto, não `scene.ray_cast`, que acerta qualquer coisa no caminho (a caixa de névoa jogou a nave a 56 m de altura). Origem: jogo 1.
+- **Cabines jogáveis:** o olho do piloto precisa ficar acima da linha do casco; a cúpula panorâmica com colunas, o painel baixo com telas e o holograma central (padrão do NMS) emolduram a paisagem. Confira sempre pela câmera do piloto. Origem: jogo 1.
 - **Nós `Random Value` têm sockets repetidos por tipo:** selecione por nome **e** tipo (`Min`/`VALUE`, `Min`/`VECTOR`), nunca por índice. Origem: jogo 1.
 
 ## Geração procedural
