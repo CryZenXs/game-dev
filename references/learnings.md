@@ -12,7 +12,10 @@ Cada item: a regra, o porquê, a origem. Adicione no fim da seção certa; edite
 ## Blender (técnica)
 - **Converter curva com bevel em malha e depois aplicar Remesh + Decimate pode destruir a forma** (o arco virou 14 faces). Para tubos e arcos, gere a malha direto com `bmesh` (anéis de vértices ao longo do caminho) e deforme com ruído. Origem: jogo 1.
 - **Em máquina fraca, use `look` com shading `material` para iterar** (instantâneo) e `rendered` só para a conferência final (um render rápido do EEVEE levou ~44 s na HD 620). Origem: jogo 1.
-- **Gradiente de céu com coordenada `Generated` do mundo:** o Z vai de ~0 no horizonte a 1 no zênite; posicione a rampa entre 0,0 e ~0,45. Origem: jogo 1.
+- **Gradiente de céu com coordenada `Generated` do mundo:** o Z é a direção do olhar (0 no horizonte); a câmera quase horizontal só vê Z baixo, então a rampa precisa mudar rápido (horizonte em ~0,02 e céu em ~0,2). Origem: jogo 1.
+- **Névoa:** volume no mundo inteiro (`World → Volume`) com densidade escurece tudo (céu infinito). Use uma caixa de volume sobre a área, com densidade caindo com a altura (coordenada `Object` Z → Map Range). Origem: jogo 1.
+- **Espalhar vegetação com Geometry Nodes:** vários modificadores em pilha fazem os de baixo distribuírem pontos em cima das instâncias anteriores (samambaias nascendo nas copas). Use **um único grupo de nós** que distribui sempre a partir do terreno original e junta tudo no fim. Inclua máscara de aglomerados (ruído), limite de inclinação e uma clareira em volta da câmera. Origem: jogo 1.
+- **Nós `Random Value` têm sockets repetidos por tipo:** selecione por nome **e** tipo (`Min`/`VALUE`, `Min`/`VECTOR`), nunca por índice. Origem: jogo 1.
 
 ## Geração procedural
 - **Escala grande sem perder precisão:** separe o tamanho lógico do mundo do espaço físico (terreno em pedaços em volta dos jogadores, origem recentrada, posições salvas como pedaço + posição local). Por quê: o usuário quis planetas na escala do NMS; no Roblox, coordenadas longe da origem perdem precisão. Origem: jogo 1.
