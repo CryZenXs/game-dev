@@ -14,5 +14,10 @@ Cada item: a regra, o porquê, a origem. Adicione no fim da seção certa; edite
 - **Em máquina fraca, use `look` com shading `material` para iterar** (instantâneo) e `rendered` só para a conferência final (um render rápido do EEVEE levou ~44 s na HD 620). Origem: jogo 1.
 - **Gradiente de céu com coordenada `Generated` do mundo:** o Z vai de ~0 no horizonte a 1 no zênite; posicione a rampa entre 0,0 e ~0,45. Origem: jogo 1.
 
+## Geração procedural
+- **Escala grande sem perder precisão:** separe o tamanho lógico do mundo do espaço físico (terreno em pedaços em volta dos jogadores, origem recentrada, posições salvas como pedaço + posição local). Por quê: o usuário quis planetas na escala do NMS; no Roblox, coordenadas longe da origem perdem precisão. Origem: jogo 1.
+- **Contra a repetição:** macroforma em camadas (continentalidade, erosão, picos/vales) + regiões grandes com estilo próprio misturadas nas bordas + distorção de domínio + carimbos de relevo. Foi o que o NMS fez na Worlds Part II (5.50) para "reduzir padrões repetidos no mesmo planeta". Origem: jogo 1.
+- **Versione o gerador por região ou tipo de estrela:** melhorias entram em conteúdo novo sem regenerar o que já foi explorado (o NMS aplicou o terreno novo só às estrelas roxas, sem apagar bases). Origem: jogo 1.
+
 ## Arte
 - **"Estilizado, mas não simples demais"** (pedido do usuário): formas estilizadas com a densidade e a atmosfera da referência. Ver `art-quality.md`. Origem: jogo 1.
