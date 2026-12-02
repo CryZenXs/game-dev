@@ -37,4 +37,6 @@ Cada item: a regra, o porquê, a origem. Adicione no fim da seção certa; edite
 - **Versione o gerador por região ou tipo de estrela:** melhorias entram em conteúdo novo sem regenerar o que já foi explorado (o NMS aplicou o terreno novo só às estrelas roxas, sem apagar bases). Origem: jogo 1.
 
 ## Arte
+- **Repetição uniforme = cara de IA** (correção do usuário: "todas as telas iguais... parece procedural"): elementos do mesmo tipo lado a lado (telas, módulos, teclados, placas) precisam ser desenhados um a um: tamanhos, proporções, inclinações, chanfros, bordas, corpos (cunha, pescoço, pernas) e conteúdos diferentes, alguns em camadas (tela menor atrás e mais alta). Simetria perfeita e espaçamento igual só onde a função pede. Origem: jogo 1 (cabine).
+- **Telas no estilo NMS:** fundo quase preto e fosco (rugosidade alta, sem reflexo), borda vermelha ou laranja só em alguns lados, faixa de traços no topo, texto claro em fonte condensada (Bahnschrift do Windows serve), número grande, ícone (planeta, silhueta da nave), cápsula âmbar com setas, etiqueta branca ("CALOR"). Origem: jogo 1.
 - **"Estilizado, mas não simples demais"** (pedido do usuário): formas estilizadas com a densidade e a atmosfera da referência. Ver `art-quality.md`. Origem: jogo 1.
