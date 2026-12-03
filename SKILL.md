@@ -1,6 +1,6 @@
 ---
 name: game-dev
-description: Produção de jogos de verdade, depois do GDD: arte 3D (modelagem, texturas, animação no Blender), implementação no Roblox (Luau, sistemas, gameplay), sensação de jogo, desempenho no celular, testes e publicação, com padrão de qualidade alto ("parece feito à mão"). Use sempre que o usuário quiser modelar, texturizar, animar, montar cenas, criar assets, implementar mecânicas ou sistemas, fazer protótipos, guias de estilo, ajustar a sensação do jogo, otimizar ou preparar o lançamento de um jogo; também quando mencionar Blender, Roblox Studio, assets, "deixar bonito", "fazer funcionar no jogo" ou continuar a produção de um jogo que tem GDD. Para planejar ou decidir design use a skill game-design-gdd; para monetização, crescimento e publicação, as skills roblox-* correspondentes.
+description: Produção de jogos de verdade, depois do GDD: arte 3D no Blender (modelagem, escultura, criaturas e personagens, retopologia, UV, bake, texturas, rig, animação, exportação para o Roblox, com kit de scripts e portão de qualidade), implementação no Roblox (Luau, sistemas, gameplay), sensação de jogo, desempenho no celular, testes e publicação, com padrão de qualidade alto ("parece feito à mão"). Use sempre que o usuário quiser modelar, texturizar, animar, montar cenas, criar assets, implementar mecânicas ou sistemas, fazer protótipos, guias de estilo, ajustar a sensação do jogo, otimizar ou preparar o lançamento de um jogo; também quando mencionar Blender, Roblox Studio, assets, "deixar bonito", "fazer funcionar no jogo" ou continuar a produção de um jogo que tem GDD. Para planejar ou decidir design use a skill game-design-gdd; para monetização, crescimento e publicação, as skills roblox-* correspondentes.
 ---
 
 # Desenvolvimento de jogos
@@ -35,13 +35,55 @@ Quando o usuário corrigir algo que vale para outros jogos, quando uma ferrament
 
 Os arquivos estão na pasta desta skill. Se ela for um repositório git, faça commit das mudanças e ofereça enviar.
 
-## Skills instaladas que complementam esta (2026-12-03)
-- `blender-*` (EL4CTEO/blender-skills, Blender 5.3): comece por `blender-core`; para criatura ou personagem do Tripo até o jogo, `blender-workflow-recipes` (receita "AI or downloaded asset cleanup" e "game characters"), `blender-retopology-uv`, `blender-texture-baking`, `blender-character-rigging` (pesos com alternativa por proxy, poses de estresse), `blender-animation` (loops sem salto), `blender-game-optimization`, `blender-export-pipelines` (perfil Roblox). Passe sempre pelo `blender-asset-qa` antes de mostrar. Os scripts rodam Python no Blender: leia antes de rodar.
-- `creature-artist`: checklist de anatomia, silhueta e esqueleto por tipo de criatura.
-- `roblox-characters-animation`: Animator, AnimationTrack, IKControl no jogo.
+## Kit 3D (Blender 5.3) dentro desta skill
+A pasta `blender/` traz 26 guias com scripts (vindos de EL4CTEO/blender-skills, MIT, ver `blender/LICENSE-EL4CTEO.txt`). Cada guia é `blender/<nome>/SKILL.md`; leia o que a tarefa pede, não todos. Nos guias, `S/<nome>` = `blender/<nome>` desta skill.
+
+**Como rodar um script ao vivo (MCP do Blender):** cada chamada é um namespace novo, então importe toda vez:
+```python
+import sys, importlib; sys.path.insert(0, r"<pasta desta skill>\blender\blender-asset-qa\scripts")
+import qa_check; importlib.reload(qa_check); print(qa_check.run(objects=["X"], profile="roblox"))
+```
+Todo script tem `run(**kw) -> dict`. Em segundo plano: `python blender/blender-core/scripts/run_in_blender.py --blend F.blend <script.py> -- --args`. Os scripts rodam Python no Blender do usuário: leia antes de rodar um que ainda não usou.
+
+| Tarefa | Guia |
+|---|---|
+| Começo, regras do bpy 5.x, rotas | `blender-core` (sempre primeiro) |
+| Receitas de ponta a ponta (prop, personagem, Roblox, limpar modelo de IA) | `blender-workflow-recipes` |
+| **Portão de qualidade antes de mostrar qualquer malha** | `blender-asset-qa` (`qa_check.py --profile roblox`) |
+| Escultura, remesh | `blender-sculpting` |
+| Retopologia, UV, densidade de texel | `blender-retopology-uv` |
+| Bake alta → baixa (normal, AO, cor) | `blender-texture-baking` |
+| Desgaste, sujeira, decalques, pintura | `blender-texturing` |
+| Materiais PBR, espaços de cor | `blender-pbr-materials` |
+| Visual estilizado, toon, contorno | `blender-stylized-npr` |
+| Rig, pesos, poses de estresse, checagem do rig | `blender-character-rigging` |
+| Rosto, shape keys, expressões | `blender-facial-shapekeys` |
+| Animação, loops sem salto, NLA, retarget, bake de clipes | `blender-animation` |
+| Roupas de personagens (alienígenas) | `blender-clothing` |
+| Pelo e cabelo (biomas gelados, alienígenas) | `blender-hair-grooming` |
+| Naves, armas, props rígidos | `blender-hardsurface-modeling` |
+| Geometry Nodes, procedural | `blender-geometry-nodes` |
+| Terreno, espalhar vegetação, kits modulares | `blender-environment-kits` |
+| Orçamento de polígonos, LOD, draw calls | `blender-game-optimization` |
+| Exportar (perfil Roblox: FBX/glTF, SurfaceAppearance) | `blender-export-pipelines` (leia `blender/blender-export-pipelines/references/roblox.md`) |
+| Cena, nomes, coleções | `blender-scene-setup` |
+| Luz, câmera, turntable para revisão | `blender-lighting-lookdev`, `blender-rendering` |
+| Clima e hora do dia em renders de guia de estilo | `blender-time-of-day`, `blender-weather-fx` |
+| Física, lotes e automação | `blender-simulation`, `blender-pipeline-automation` |
+
+## Criaturas e personagens (como fazemos)
+1. **Design:** `references/criaturas/creature-artist.md` (anatomia, silhueta, esqueleto por tipo; `quadruped-anatomy.md`, `flying-creatures.md`) + referência real.
+2. **Escultura:** base no Tripo (ver `references/learnings.md`); modelagem por código não atinge o padrão para criaturas.
+3. **Limpeza e otimização:** receita 5 do `blender-workflow-recipes` + o pipeline em `learnings.md` (soldar, reduzir, UV nova, bake de cor e normal).
+4. **Rig:** esqueleto padrão da família (sufixos `_L`/`_R`, Root sem peso e não deformante, ≤ 4 influências, juntas anatômicas completas: carpo na perna da frente, jarrete na de trás). `bind_mesh.py` → acessórios rígidos 100% num osso → `rig_check.py` → poses de estresse (as do script são de bípede; para quadrúpede: galope, pastar, virar, dobra máxima).
+5. **Animação:** `blender-animation` (um clipe por arquivo para o Roblox, no lugar, 30 fps, sem escala de osso, `loop_check.py`), no jogo `references/roblox-animacao/guia.md` (Animator, prioridades, IKControl).
+6. **Portão:** `qa_check.py --profile roblox` + `look` de vários ângulos antes de mostrar.
 
 ## Referências
 - `references/learnings.md`: lições acumuladas. Leia sempre.
 - `references/art-quality.md`: padrão visual e checklist de qualidade.
 - `references/blender-pipeline.md`: Blender + MCP, exportação para o Roblox, limites.
 - `references/roblox-implementation.md`: padrões de implementação no Roblox.
+- `references/criaturas/`: design de criaturas (de arjun988/blender-skills, MIT, `references/LICENSE-arjun988.txt`).
+- `references/roblox-animacao/`: personagens e animação no Roblox (de EL4CTEO/roblox-skills, MIT, `references/LICENSE-EL4CTEO-roblox.txt`).
+- `blender/`: kit 3D completo (tabela acima).
