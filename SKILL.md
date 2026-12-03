@@ -35,15 +35,16 @@ Quando o usuário corrigir algo que vale para outros jogos, quando uma ferrament
 
 Os arquivos estão na pasta desta skill. Se ela for um repositório git, faça commit das mudanças e ofereça enviar.
 
-## Kit 3D (Blender 5.3) dentro desta skill
-A pasta `blender/` traz 26 guias com scripts (vindos de EL4CTEO/blender-skills, MIT, ver `blender/LICENSE-EL4CTEO.txt`). Cada guia é `blender/<nome>/SKILL.md`; leia o que a tarefa pede, não todos. Nos guias, `S/<nome>` = `blender/<nome>` desta skill.
+## Kit 3D (Blender 5.3): skills instaladas que esta usa
+Os guias e scripts de 3D ficam nas skills instaladas `blender-*` (EL4CTEO/blender-skills), `creature-artist` (arjun988/blender-skills) e `roblox-characters-animation` (EL4CTEO/roblox-skills), em `~\.agents\skills\<nome>\`. Ficam lá, e não copiadas aqui, porque um cron do usuário as atualiza todo dia: esta skill só diz quando usar cada uma e o que fazemos diferente. Carregue a skill pelo nome (ferramenta Skill) ou leia `~\.agents\skills\<nome>\SKILL.md`; leia o que a tarefa pede, não todas. Nos guias, `S/<nome>` = `~\.agents\skills\<nome>`.
 
 **Como rodar um script ao vivo (MCP do Blender):** cada chamada é um namespace novo, então importe toda vez:
 ```python
-import sys, importlib; sys.path.insert(0, r"<pasta desta skill>\blender\blender-asset-qa\scripts")
+import sys, os, importlib; S = os.path.expanduser(r"~\.agents\skills")
+sys.path.insert(0, S + r"\blender-asset-qa\scripts")
 import qa_check; importlib.reload(qa_check); print(qa_check.run(objects=["X"], profile="roblox"))
 ```
-Todo script tem `run(**kw) -> dict`. Em segundo plano: `python blender/blender-core/scripts/run_in_blender.py --blend F.blend <script.py> -- --args`. Os scripts rodam Python no Blender do usuário: leia antes de rodar um que ainda não usou.
+Todo script tem `run(**kw) -> dict`. Em segundo plano: `python ~/.agents/skills/blender-core/scripts/run_in_blender.py --blend F.blend <script.py> -- --args`. Os scripts rodam Python no Blender do usuário: leia antes de rodar um que ainda não usou, e de novo depois que o cron atualizar.
 
 | Tarefa | Guia |
 |---|---|
@@ -65,18 +66,18 @@ Todo script tem `run(**kw) -> dict`. Em segundo plano: `python blender/blender-c
 | Geometry Nodes, procedural | `blender-geometry-nodes` |
 | Terreno, espalhar vegetação, kits modulares | `blender-environment-kits` |
 | Orçamento de polígonos, LOD, draw calls | `blender-game-optimization` |
-| Exportar (perfil Roblox: FBX/glTF, SurfaceAppearance) | `blender-export-pipelines` (leia `blender/blender-export-pipelines/references/roblox.md`) |
+| Exportar (perfil Roblox: FBX/glTF, SurfaceAppearance) | `blender-export-pipelines` (leia `references/roblox.md` dela) |
 | Cena, nomes, coleções | `blender-scene-setup` |
 | Luz, câmera, turntable para revisão | `blender-lighting-lookdev`, `blender-rendering` |
 | Clima e hora do dia em renders de guia de estilo | `blender-time-of-day`, `blender-weather-fx` |
 | Física, lotes e automação | `blender-simulation`, `blender-pipeline-automation` |
 
 ## Criaturas e personagens (como fazemos)
-1. **Design:** `references/criaturas/creature-artist.md` (anatomia, silhueta, esqueleto por tipo; `quadruped-anatomy.md`, `flying-creatures.md`) + referência real.
+1. **Design:** skill `creature-artist` (anatomia, silhueta, esqueleto por tipo; `references/quadruped-anatomy.md` e `flying-creatures.md` dela) + referência real.
 2. **Escultura:** base no Tripo (ver `references/learnings.md`); modelagem por código não atinge o padrão para criaturas.
 3. **Limpeza e otimização:** receita 5 do `blender-workflow-recipes` + o pipeline em `learnings.md` (soldar, reduzir, UV nova, bake de cor e normal).
 4. **Rig:** esqueleto padrão da família (sufixos `_L`/`_R`, Root sem peso e não deformante, ≤ 4 influências, juntas anatômicas completas: carpo na perna da frente, jarrete na de trás). `bind_mesh.py` → acessórios rígidos 100% num osso → `rig_check.py` → poses de estresse (as do script são de bípede; para quadrúpede: galope, pastar, virar, dobra máxima).
-5. **Animação:** `blender-animation` (um clipe por arquivo para o Roblox, no lugar, 30 fps, sem escala de osso, `loop_check.py`), no jogo `references/roblox-animacao/guia.md` (Animator, prioridades, IKControl).
+5. **Animação:** `blender-animation` (um clipe por arquivo para o Roblox, no lugar, 30 fps, sem escala de osso, `loop_check.py`), no jogo a skill `roblox-characters-animation` (Animator, prioridades, IKControl).
 6. **Portão:** `qa_check.py --profile roblox` + `look` de vários ângulos antes de mostrar.
 
 ## Referências
@@ -84,6 +85,4 @@ Todo script tem `run(**kw) -> dict`. Em segundo plano: `python blender/blender-c
 - `references/art-quality.md`: padrão visual e checklist de qualidade.
 - `references/blender-pipeline.md`: Blender + MCP, exportação para o Roblox, limites.
 - `references/roblox-implementation.md`: padrões de implementação no Roblox.
-- `references/criaturas/`: design de criaturas (de arjun988/blender-skills, MIT, `references/LICENSE-arjun988.txt`).
-- `references/roblox-animacao/`: personagens e animação no Roblox (de EL4CTEO/roblox-skills, MIT, `references/LICENSE-EL4CTEO-roblox.txt`).
-- `blender/`: kit 3D completo (tabela acima).
+- Skills instaladas do kit 3D (tabela acima): `blender-*`, `creature-artist`, `roblox-characters-animation`.
