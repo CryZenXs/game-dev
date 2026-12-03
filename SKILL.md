@@ -35,6 +35,11 @@ Quando o usuário corrigir algo que vale para outros jogos, quando uma ferrament
 
 Os arquivos estão na pasta desta skill. Se ela for um repositório git, faça commit das mudanças e ofereça enviar.
 
+## Skills instaladas que complementam esta (2026-12-03)
+- `blender-*` (EL4CTEO/blender-skills, Blender 5.3): comece por `blender-core`; para criatura ou personagem do Tripo até o jogo, `blender-workflow-recipes` (receita "AI or downloaded asset cleanup" e "game characters"), `blender-retopology-uv`, `blender-texture-baking`, `blender-character-rigging` (pesos com alternativa por proxy, poses de estresse), `blender-animation` (loops sem salto), `blender-game-optimization`, `blender-export-pipelines` (perfil Roblox). Passe sempre pelo `blender-asset-qa` antes de mostrar. Os scripts rodam Python no Blender: leia antes de rodar.
+- `creature-artist`: checklist de anatomia, silhueta e esqueleto por tipo de criatura.
+- `roblox-characters-animation`: Animator, AnimationTrack, IKControl no jogo.
+
 ## Referências
 - `references/learnings.md`: lições acumuladas. Leia sempre.
 - `references/art-quality.md`: padrão visual e checklist de qualidade.
